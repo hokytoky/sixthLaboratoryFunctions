@@ -9,14 +9,14 @@
 using namespace std;
 
 // fun
-double sumNonZero(const double values[], int count) {
+double sumNonZero(double values[], int count) {
   double sum;
   int elementIndex;
 
   sum = 0.0;
   for (elementIndex = 0; elementIndex < count; ++elementIndex) {
     if (values[elementIndex] != 0.0) {
-      sum = sum + values[elementIndex];
+      sum += values[elementIndex];
     }
   }
 
@@ -24,8 +24,7 @@ double sumNonZero(const double values[], int count) {
 }
 
 int main() {
-  const int maxSize = 100;
-  const int maxMagnitude = 1000;
+  constexpr int maxSize = 100;
 
   double firstValues[maxSize];
   double secondValues[maxSize];
@@ -35,41 +34,27 @@ int main() {
   double firstSum;
   double secondSum;
 
-  cout << "Enter size k of array P (1-100): ";
-  if (!(cin >> firstCount) || firstCount < 1 || firstCount > maxSize) {
-    cout << "INVALID\n";
-    return 1;
-  }
+  cout << "Enter size k of array P: ";
+  cin >> firstCount;
 
   for (elementIndex = 0; elementIndex < firstCount; ++elementIndex) {
     cout << "Enter element " << elementIndex + 1 << " of array P: ";
-    if (!(cin >> firstValues[elementIndex]) || firstValues[elementIndex] < -maxMagnitude ||
-      firstValues[elementIndex] > maxMagnitude) {
-      cout << "INVALID\n";
-      return 1;
-    }
+    cin >> firstValues[elementIndex];
   }
 
-  cout << "Enter size m of array Q (1-100): ";
-  if (!(cin >> secondCount) || secondCount < 1 || secondCount > maxSize) {
-    cout << "INVALID\n";
-    return 1;
-  }
+  cout << "Enter size m of array Q: ";
+  cin >> secondCount;
 
   for (elementIndex = 0; elementIndex < secondCount; ++elementIndex) {
     cout << "Enter element " << elementIndex + 1 << " of array Q: ";
-    if (!(cin >> secondValues[elementIndex]) || secondValues[elementIndex] < -maxMagnitude ||
-      secondValues[elementIndex] > maxMagnitude) {
-      cout << "INVALID\n";
-      return 1;
-    }
+    cin >> secondValues[elementIndex];
   }
 
   firstSum = sumNonZero(firstValues, firstCount);
   secondSum = sumNonZero(secondValues, secondCount);
 
   cout << "Sum of nonzero elements of P: " << firstSum << "\n"
-    << "Sum of nonzero elements of Q: " << secondSum << "\n";
+       << "Sum of nonzero elements of Q: " << secondSum << "\n";
 
   return 0;
 }
